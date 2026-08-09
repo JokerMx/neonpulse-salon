@@ -1,11 +1,11 @@
 // backend/src/routes/reservas.routes.ts
 import { Router } from 'express';
-import { ReservaController } from '../controllers/reserva.controller';
+import { ReservaController } from '../presentation/controllers/reserva.controller';
 
-const router = Router();
-
-router.get('/', ReservaController.getAll);
-router.post('/', ReservaController.create);
-router.patch('/:id/estado', ReservaController.updateEstado);
-
-export default router;
+export function createReservasRoutes(controller: ReservaController) {
+  const router = Router();
+  router.get('/', (req, res) => controller.getAll(req, res));
+  router.post('/', (req, res) => controller.create(req, res));
+  router.patch('/:id/estado', (req, res) => controller.updateEstado(req, res));
+  return router;
+}
